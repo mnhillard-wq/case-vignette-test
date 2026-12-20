@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Case Vignette Test Site</title>
+<style>
+  :root {
+    --ink: #2b2a27;
+    --muted: #6b675f;
+    --line: #d9d4c9;
+    --paper: #faf8f3;
+    --card: #ffffff;
+    --accent: #5f6f52;
+    --accent-soft: #e8ece2;
+    --warn: #8a5a2b;
+    --warn-soft: #f6eee3;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 17px/1.55 Georgia, "Iowan Old Style", "Times New Roman", serif;
+  }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 48px 24px 80px; }
+  header h1 { font-size: 2rem; font-weight: normal; margin: 0 0 4px; letter-spacing: 0.01em; }
+  header .by { color: var(--muted); margin: 0 0 28px; font-size: 0.95rem; }
+  .notice {
+    background: var(--warn-soft);
+    border-left: 3px solid var(--warn);
+    padding: 16px 20px;
+    margin: 0 0 36px;
+    font-size: 0.95rem;
+  }
+  .notice strong { color: var(--warn); }
+  .notice ul { margin: 8px 0 0; padding-left: 20px; }
+  .notice li { margin: 2px 0; }
+  .how { margin: 0 0 32px; font-size: 0.98rem; }
+  h2 {
+    font-size: 0.8rem;
+    font-family: -apple-system, "Helvetica Neue", Arial, sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    font-weight: 600;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 6px;
+    margin: 32px 0 12px;
+  }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+  button.case {
+    text-align: left;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 14px 16px;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+  }
+  button.case:hover, button.case:focus-visible { border-color: var(--accent); outline: none; }
+  button.case[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+  .case .title { display: block; font-size: 1.02rem; }
+  .case .meta { display: block; color: var(--muted); font-size: 0.85rem; margin-top: 2px; }
+  #panel {
+    margin: 40px 0 0;
+    padding: 24px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    display: none;
+  }
+  #panel h3 { margin: 0 0 4px; font-weight: normal; font-size: 1.3rem; }
+  #panel p { margin: 6px 0; }
+  #panel .meta { color: var(--muted); font-size: 0.9rem; }
+  #widget-slot { margin-top: 18px; min-height: 80px; }
+  footer { margin-top: 56px; color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--line); padding-top: 16px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Case Vignette Test Site</h1>
+    <p class="by">Talk-through clinical cases with an AI attending · MacKenzi Preston, MD, MHPE</p>
+  </header>
+
+  <div class="notice" role="note">
+    <strong>Test drafts.</strong> These cases are early versions and have not yet had faculty review.
+    <ul>
+      <li>The attending is an AI. It can be wrong; check anything you plan to rely on.</li>
+      <li>Do not enter your name or any personal or patient information.</li>
+      <li>Conversations are processed by ElevenLabs, which keeps the text for 30 days. Audio is not recorded.</li>
+      <li>This is practice only. Nothing here is graded or part of a course.</li>
+    </ul>
+  </div>
+
+  <p class="how">Pick a case, then start the call and allow your microphone. The attending tells you about a patient a piece at a time and asks what you think after each piece. Each case takes about 5 to 10 minutes.</p>
+
+  <div id="list"></div>
+
+  <section id="panel" aria-live="polite">
+    <h3 id="p-title"></h3>
+    <p class="meta" id="p-meta"></p>
+    <div id="widget-slot"></div>
+  </section>
+
+  <footer>
+    Cases and teaching design by MacKenzi Preston. Voice conversations run on ElevenLabs.
+  </footer>
+</div>
+
+<script>
+  var CASES = [
+    { area: "Internal medicine", title: "Near-syncope on hospital day 3", who: "Dr. Whitlock, general medicine", id: "agent_8201maaktgk0enxa69q37qnf2cen" },
+    { area: "Internal medicine", title: "Overnight change in mental status", who: "Dr. Whitlock, general medicine", id: "agent_0001maakx74dfzjszkbwpc26na4h" },
+    { area: "Internal medicine", title: "New tachycardia on hospital day 3", who: "Dr. Samuel, general medicine", id: "agent_4901maakxpa4e5h8hnz9nqhq84py" },
+    { area: "Emergency medicine", title: "Acute right upper quadrant pain", who: "Dr. Ames, emergency medicine", id: "agent_3301maakxsqgepz9mrep2mxs7a5g" },
+    { area: "Neurology", title: "Acute weakness in both legs", who: "Dr. Okafor, neurology consults", id: "agent_5201maakxqkjfr492ggm5a2r7qmb" },
+    { area: "Obstetrics and gynecology", title: "Early pregnancy bleeding and pain", who: "Dr. Navarro, OB/GYN consults", id: "agent_0701maakxrq6ejrtaq7nqgh24dxj" },
+    { area: "Pediatrics", title: "Infant with cough and fast breathing", who: "Dr. Aldana, pediatric hospital medicine", id: "agent_0201maakxttjfk1tx95h8whz1md8" },
+    { area: "Pediatrics", title: "Refusal to bear weight", who: "Dr. Ibarra, pediatric emergency medicine", id: "agent_1501maakxvtmf41ttn9w0ax71bkq" },
+    { area: "Pediatrics", title: "Progressive unsteady gait in a toddler", who: "Dr. Sorensen, pediatric neurology", id: "agent_6001maakxwt5ekrbwet0j03xrgjj" },
+    { area: "Pediatrics", title: "Gait change and staring spells in a toddler", who: "Dr. Yoon, pediatric hospital medicine", id: "agent_1001maakxypffcstsxd5awz6y05e" },
+    { area: "Family medicine", title: "Elevated blood pressure at a return visit", who: "Dr. Nair, outpatient clinic", id: "agent_9301maaky02re6r8vga0t3yk3bg2" },
+    { area: "Psychiatry", title: "Behavior change noticed by others", who: "Dr. Reyes, emergency psychiatry", id: "agent_9501maaky177e2zv10n1hxs7th4c" }
+  ];
+
+  var list = document.getElementById("list");
+  var areas = [];
+  CASES.forEach(function (c) { if (areas.indexOf(c.area) === -1) areas.push(c.area); });
+
+  areas.forEach(function (area) {
+    var h = document.createElement("h2");
+    h.textContent = area;
+    list.appendChild(h);
+    var grid = document.createElement("div");
+    grid.className = "grid";
+    CASES.filter(function (c) { return c.area === area; }).forEach(function (c) {
+      var b = document.createElement("button");
+      b.className = "case";
+      b.type = "button";
+      b.setAttribute("aria-pressed", "false");
+      b.innerHTML = '<span class="title"></span><span class="meta"></span>';
+      b.querySelector(".title").textContent = c.title;
+      b.querySelector(".meta").textContent = c.who;
+      b.addEventListener("click", function () { openCase(c, b); });
+      grid.appendChild(b);
+    });
+    list.appendChild(grid);
+  });
+
+  var scriptLoaded = false;
+  function loadWidgetScript() {
+    if (scriptLoaded) return;
+    var s = document.createElement("script");
+    s.src = "https://unpkg.com/@elevenlabs/convai-widget-embed";
+    s.async = true;
+    s.type = "text/javascript";
+    document.body.appendChild(s);
+    scriptLoaded = true;
+  }
+
+  function openCase(c, btn) {
+    document.querySelectorAll("button.case").forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
+    btn.setAttribute("aria-pressed", "true");
+    var panel = document.getElementById("panel");
+    document.getElementById("p-title").textContent = c.title;
+    document.getElementById("p-meta").textContent = c.who + " · " + c.area;
+    var slot = document.getElementById("widget-slot");
+    slot.innerHTML = "";
+    var w = document.createElement("elevenlabs-convai");
+    w.setAttribute("agent-id", c.id);
+    w.setAttribute("variant", "expanded");
+    slot.appendChild(w);
+    loadWidgetScript();
+    panel.style.display = "block";
+    panel.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+</script>
+</body>
+</html>
