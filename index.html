@@ -9,13 +9,13 @@
   :root {
     --ink: #2b2a27;
     --muted: #6b675f;
-    --line: #d9d4c9;
-    --paper: #faf8f3;
-    --card: #ffffff;
-    --accent: #5f6f52;
-    --accent-soft: #e8ece2;
+    --line: #e2cfc8;
+    --paper: #f6e9e4;
+    --card: #fffaf8;
+    --accent: #9a4a3c;
+    --accent-soft: #f3dfd8;
     --warn: #8a5a2b;
-    --warn-soft: #f6eee3;
+    --warn-soft: #fbf3ef;
   }
   * { box-sizing: border-box; }
   body {
@@ -83,7 +83,7 @@
 <div class="wrap">
   <header>
     <h1>Case Vignette Test Site</h1>
-    <p class="by">Talk-through clinical cases with an AI attending · MacKenzi Preston, MD, MHPE</p>
+    <p class="by">Talk-through clinical cases with an AI attending</p>
   </header>
 
   <div class="notice" role="note">
@@ -143,9 +143,8 @@
       b.className = "case";
       b.type = "button";
       b.setAttribute("aria-pressed", "false");
-      b.innerHTML = '<span class="title"></span><span class="meta"></span>';
+      b.innerHTML = '<span class="title"></span>';
       b.querySelector(".title").textContent = c.title;
-      b.querySelector(".meta").textContent = c.who;
       b.addEventListener("click", function () { openCase(c, b); });
       grid.appendChild(b);
     });
@@ -168,7 +167,7 @@
     btn.setAttribute("aria-pressed", "true");
     var panel = document.getElementById("panel");
     document.getElementById("p-title").textContent = c.title;
-    document.getElementById("p-meta").textContent = c.who + " · " + c.area;
+    document.getElementById("p-meta").textContent = c.area;
     var slot = document.getElementById("widget-slot");
     slot.innerHTML = "";
     var w = document.createElement("elevenlabs-convai");
