@@ -75,7 +75,7 @@
   #panel h3 { margin: 0 0 4px; font-weight: normal; font-size: 1.3rem; }
   #panel p { margin: 6px 0; }
   #panel .meta { color: var(--muted); font-size: 0.9rem; }
-  #widget-slot { margin-top: 18px; min-height: 80px; }
+  #widget-slot { margin-top: 0; }
   footer { margin-top: 56px; color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--line); padding-top: 16px; }
 </style>
 </head>
@@ -96,13 +96,14 @@
     </ul>
   </div>
 
-  <p class="how">Pick a case, then start the call and allow your microphone. The attending tells you about a patient a piece at a time and asks what you think after each piece. Each case takes about 5 to 10 minutes.</p>
+  <p class="how">Pick a case, then start the call and allow your microphone, or type if you prefer. The attending tells you about a patient a piece at a time and asks what you think after each piece. Each case takes about 5 to 10 minutes.</p>
 
   <div id="list"></div>
 
   <section id="panel" aria-live="polite">
     <h3 id="p-title"></h3>
     <p class="meta" id="p-meta"></p>
+    <p>To start, press the call button at the bottom right of the page. To type instead of talk, use the chat button beside it.</p>
     <div id="widget-slot"></div>
   </section>
 
