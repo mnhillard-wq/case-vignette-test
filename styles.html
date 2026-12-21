@@ -7,15 +7,16 @@
 <title>Comparing three case styles</title>
 <style>
   :root {
-    --ink: #2b2a27; --muted: #6b675f; --line: #e2cfc8; --paper: #f6e9e4; --card: #fffaf8;
-    --accent: #9a4a3c; --accent-soft: #f3dfd8; --warn: #8a5a2b; --warn-soft: #fbf3ef;
+    --ink: #1f2433; --muted: #5d6478; --line: #d3dbef; --paper: #f2f5fb; --card: #fbfcff;
+    --accent: #3652A6; --accent-soft: #e3e8f6; --warn: #3652A6; --warn-soft: #e9edf8;
   }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.55 Georgia, "Iowan Old Style", "Times New Roman", serif; }
   .wrap { max-width: 860px; margin: 0 auto; padding: 48px 24px 96px; }
-  .back { font-size: 0.9rem; color: var(--muted); }
+  .back { font-size: 2rem; margin: 0 0 4px; }
+  .back a { color: var(--ink); text-decoration: none; }
   a { color: var(--accent); text-underline-offset: 2px; }
-  h1 { font-size: 2rem; font-weight: normal; margin: 18px 0 24px; letter-spacing: 0.01em; }
+  h1 { font-size: 1.2rem; font-weight: normal; color: var(--accent); margin: 0 0 24px; letter-spacing: 0.01em; }
   .notice { background: var(--warn-soft); border-left: 3px solid var(--warn); padding: 16px 20px; margin: 0 0 32px; font-size: 0.95rem; }
   .notice strong { color: var(--warn); }
   .notice ul, .purpose ul { margin: 8px 0 0; padding-left: 20px; }
@@ -57,10 +58,11 @@
   <h1>Comparing three case styles</h1>
 
   <div class="notice" role="note">
-    <strong>Test drafts.</strong> These cases are early versions and have not yet had faculty review.
+    <strong>Test drafts.</strong> These cases and preceptors are iterative versions, and not all have had subject matter expert review yet.
     <ul>
       <li>The patients and clinicians are AI. They can be wrong; check anything you plan to rely on.</li>
       <li>This is practice only. Nothing here is graded or part of a course.</li>
+      <li>Your feedback will inform what I develop to offer at WCM.</li>
     </ul>
   </div>
 
@@ -148,7 +150,7 @@
   <h2>Style 3</h2>
   <section class="style" id="style-3">
     <h3>Work through a case vignette with an attending</h3>
-    <p>There is no patient to interview. The attending holds the case, tells you where it starts, and gives you information as you ask for it. You reason through it together, step by step. About 5 to 10 minutes.</p>
+    <p>There is no patient to interview. It is like talking through a case presentation in a small group with a faculty member: the attending holds the case, tells you where it starts, and gives you information as you ask for it, and you reason through it together, step by step. About 5 to 10 minutes.</p>
     <p><strong>What you practise:</strong> thinking aloud through a case, deciding what you need to know next, and committing at each step.</p>
     <div class="cases">
       <article class="case">
@@ -166,7 +168,7 @@
         </ol>
       </article>
     </div>
-    <p class="example-label"><strong>What you would receive at the end:</strong> the attending closes with two or three take-home points you can use on any patient. Example (written to show the format, not from these cases):</p>
+    <p class="example-label"><strong>What you would receive at the end:</strong> the attending closes with two or three take-home points you can use on any patient. The aim is that, once you finish a case, its take-home points are added to your library so you can review them briefly anytime. Example (written to show the format, not from these cases):</p>
     <blockquote>
       <ul>
         <li>When a patient with chest pain has a normal first troponin, repeat it before you rule out a heart attack, because it can take hours to rise.</li>
