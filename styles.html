@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Comparing three case styles</title>
+<style>
+  :root {
+    --ink: #2b2a27; --muted: #6b675f; --line: #e2cfc8; --paper: #f6e9e4; --card: #fffaf8;
+    --accent: #9a4a3c; --accent-soft: #f3dfd8; --warn: #8a5a2b; --warn-soft: #fbf3ef;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.55 Georgia, "Iowan Old Style", "Times New Roman", serif; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 48px 24px 96px; }
+  .back { font-size: 0.9rem; color: var(--muted); }
+  a { color: var(--accent); text-underline-offset: 2px; }
+  h1 { font-size: 2rem; font-weight: normal; margin: 18px 0 24px; letter-spacing: 0.01em; }
+  .notice { background: var(--warn-soft); border-left: 3px solid var(--warn); padding: 16px 20px; margin: 0 0 32px; font-size: 0.95rem; }
+  .notice strong { color: var(--warn); }
+  .notice ul, .purpose ul { margin: 8px 0 0; padding-left: 20px; }
+  .notice li, .purpose li { margin: 4px 0; }
+  h2 { font-size: 0.8rem; font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); font-weight: 600; border-bottom: 1px solid var(--line); padding-bottom: 6px; margin: 44px 0 14px; }
+  h3 { font-weight: normal; font-size: 1.35rem; margin: 0 0 6px; }
+  section.style { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 26px 26px 18px; margin: 0 0 24px; }
+  .meta { color: var(--muted); font-size: 0.92rem; margin: 0 0 12px; }
+  .cases { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; margin: 18px 0; }
+  article.case { border: 1px solid var(--line); border-radius: 6px; padding: 16px 18px; background: #fff; }
+  article.case h4 { margin: 0; font-weight: normal; font-size: 1.1rem; }
+  .setting { margin: 2px 0 10px; color: var(--muted); font-size: 0.9rem; }
+  ol.steps { list-style: none; margin: 0; padding: 0; }
+  ol.steps li { display: flex; gap: 12px; align-items: flex-start; margin: 10px 0; }
+  .n { flex: none; width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--accent); color: var(--accent); display: flex; align-items: center; justify-content: center; font: 600 0.8rem -apple-system, "Helvetica Neue", Arial, sans-serif; margin-top: 4px; }
+  button.talk { font: inherit; font-size: 0.97rem; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 7px 12px; cursor: pointer; text-align: left; }
+  button.talk:hover, button.talk:focus-visible { border-color: var(--accent); outline: none; }
+  button.talk[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+  .hint { margin: 4px 0 0; font-size: 0.85rem; color: var(--muted); }
+  details.datanote { border: 1px solid var(--line); border-radius: 6px; margin: 4px 0 8px; background: var(--card); }
+  details.datanote summary { cursor: pointer; padding: 8px 12px; font-size: 0.95rem; }
+  .notebody { padding: 2px 16px 12px; font-size: 0.9rem; line-height: 1.45; }
+  .notebody p { margin: 8px 0 4px; }
+  .notebody ul { margin: 0 0 6px; padding-left: 20px; }
+  .example-label { margin: 16px 0 6px; font-size: 0.95rem; }
+  blockquote { margin: 0 0 10px; padding: 10px 16px; border-left: 3px solid var(--line); color: #403d38; font-size: 0.95rem; }
+  blockquote p { margin: 6px 0; }
+  blockquote ul { margin: 4px 0; padding-left: 20px; }
+  ol.form { padding-left: 22px; }
+  ol.form li { margin: 6px 0; }
+  .placeholder { color: var(--muted); font-style: italic; }
+  #now { position: sticky; bottom: 0; background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 12px 16px; margin-top: 28px; font-size: 0.92rem; display: none; }
+  footer { margin-top: 56px; color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--line); padding-top: 16px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="back"><a href="index.html">Case Vignette Test Site</a></p>
+  <h1>Comparing three case styles</h1>
+
+  <div class="notice" role="note">
+    <strong>Test drafts.</strong> These cases are early versions and have not yet had faculty review.
+    <ul>
+      <li>The patients and clinicians are AI. They can be wrong; check anything you plan to rely on.</li>
+      <li>This is practice only. Nothing here is graded or part of a course.</li>
+    </ul>
+  </div>
+
+  <div class="purpose">
+    <h2>Purpose and how to use this page</h2>
+    <p>This page lets you try three ways of practising clinical reasoning with an AI clinician, and tell us which helps you most before the clerkships begin in January. Each style has two cases. Try at least one case of each style, then fill in the short form at the end.</p>
+    <ul>
+      <li><strong>Talk out loud.</strong> Every case runs by voice. Use a quiet room and headphones, and allow the browser to use your microphone.</li>
+      <li><strong>Treat it as practice.</strong> Nothing here is graded, and nothing you say is shared with your clerkship director.</li>
+      <li><strong>Feedback.</strong> In the full version each case ends with written feedback. This test page cannot show it yet, so each style below includes an example of what you would receive.</li>
+      <li><strong>Content.</strong> Cases are simulated. If anything seems clinically wrong, note it on the form.</li>
+    </ul>
+    <p class="meta">To start a conversation, choose it below, then press the call button at the bottom right of the page. To type instead of talk, use the chat button beside it.</p>
+  </div>
+
+  <h2>Style 1</h2>
+  <section class="style" id="style-1">
+    <h3>See the patient, then talk it through with an attending</h3>
+    <p>You take a history from an AI patient, then present to an AI attending, who asks how you are thinking about the patient and what you would do next. About 25 to 35 minutes.</p>
+    <p><strong>What you practise:</strong> gathering the history yourself, then committing to an assessment and plan and explaining why.</p>
+    <div class="cases">
+      <article class="case">
+        <h4>Carol Nguyen</h4>
+        <p class="setting">Inpatient medicine, hospital day 3, pre-rounding</p>
+        <ol class="steps">
+          <li><span class="n">1</span><div><button type="button" class="talk" data-agent="agent_1601macjnekkezt9jzpmd6n7x27t" data-label="Talk with Carol Nguyen (patient)">Talk with Carol Nguyen (patient)</button><p class="hint">Take the history. Finish this conversation before you go on.</p></div></li>
+          <li><span class="n">2</span><div><button type="button" class="talk" data-agent="agent_8101macjnfh8evjvsfhtxkzeg5t8" data-label="Present to Dr. Samuel (attending)">Present to Dr. Samuel (attending)</button><p class="hint">Present the patient and talk through your assessment and plan.</p></div></li>
+        </ol>
+      </article>
+      <article class="case">
+        <h4>Lorraine Hayes</h4>
+        <p class="setting">Primary care, return visit with a home log</p>
+        <ol class="steps">
+          <li><span class="n">1</span><div><button type="button" class="talk" data-agent="agent_2801macjngc5eryak2stwqpw6t6w" data-label="Talk with Lorraine Hayes (patient)">Talk with Lorraine Hayes (patient)</button><p class="hint">Take the history. Finish this conversation before you go on.</p></div></li>
+          <li><span class="n">2</span><div><button type="button" class="talk" data-agent="agent_8801macjnhfyeq7szt01zg84r691" data-label="Present to Dr. Nair (attending)">Present to Dr. Nair (attending)</button><p class="hint">Present the patient and talk through your assessment and plan.</p></div></li>
+        </ol>
+      </article>
+    </div>
+    <p class="example-label"><strong>Example of the written feedback you would receive</strong> (written to show the format, not from these cases):</p>
+    <blockquote>
+      <p><strong>History.</strong> You asked when the headaches started, how often they come and what makes them worse. Next time you could also ask whether any headache was the worst of their life or woke them from sleep, which would change how urgently they need imaging.</p>
+      <p><strong>Reasoning with the attending.</strong> You named tension-type headache as most likely and gave two features that support it. Next time you could also say which finding would make you think of something more serious, so the plan covers it.</p>
+    </blockquote>
+  </section>
+
+  <h2>Style 2</h2>
+  <section class="style" id="style-2">
+    <h3>Present a patient to a clarifying preceptor</h3>
+    <p>You read a short note about a patient you did not interview, then present the patient aloud. The preceptor listens, then asks about what was missing or unclear, the way an attending would on rounds or in clinic. About 10 to 15 minutes.</p>
+    <p><strong>What you practise:</strong> organising and delivering an oral presentation, and committing to an assessment and plan.</p>
+    <div class="cases">
+      <article class="case">
+        <h4>Tala Reyes</h4>
+        <p class="setting">Pediatric clinic, an infant visit</p>
+        <details class="datanote">
+          <summary>Your notes on the patient (read these first)</summary>
+          <div class="notebody">
+<p>Notes from clinic visit. History from mother (Juliana). Family moved from Manila 1 month ago; no records, no US doctor yet.</p><p>11 mo girl. Fever x 5 days, rash x 2 days.</p><p><strong>HPI</strong></p><ul><li>Well until 5 days ago: fever, cough, runny nose all started same day</li><li>Hot every day since, worse at night</li><li>4 days ago both eyes pink; rubs them, turns away from window; a little crust in AM, no thick pus</li><li>Rash started 2 days ago on forehead and cheeks, spread to neck, upper arms, chest, and top of tummy this morning</li><li>Spots stay once they appear; joined together on face, separate lower down; flat, red, not itchy, no blisters or peeling, go pale when pressed</li><li>Loose cough a few times a day, clear runny nose; no trouble breathing, no wheeze</li><li>Cries when moved or picked up; sometimes grabs at her wrists (mom not sure what that means); nothing swollen or red; moves all limbs; bears weight when held up</li><li>Was crawling and pulling up a week ago, now stays where she is put; sleepy</li><li>Breastfeeding more often, shorter feeds; refusing solids x 3 days; takes water</li><li>Wet diapers 5-6/day (usually 7-8); stools a little looser, 2x/day</li><li>Lips, tongue, mouth normal per mom; hands and feet not swollen or red; no peeling fingertips</li><li>Tried: petroleum jelly on spots; menthol chest rub 2x, then stopped (mom worried about it); cool cloth sponging</li><li>Nothing by mouth for fever; no infant acetaminophen at home, mom did not want to guess a dose</li></ul><p><strong>Exposures</strong></p><ul><li>Daycare x 3 weeks, weekdays 8-5</li><li>2 kids at daycare out sick 1-2 weeks ago, illness unknown</li><li>Mosquito bites in Manila, none here</li></ul><p><strong>Immunizations</strong></p><ul><li>Hep B at birth only</li><li>No DTaP, polio, Hib, pneumococcal, rotavirus, BCG, measles, flu or COVID vaccine</li><li>Missed 9-month visit</li></ul><p><strong>Birth / PMH</strong></p><ul><li>Term vaginal delivery in Manila, BW 3.2 kg, normal newborn and hearing screens</li><li>7.8 kg at 6 mo</li><li>No prior illness or admissions</li><li>Meds: vitamin D drops most days</li><li>Allergies: none known</li></ul><p><strong>Development (before this illness)</strong></p><ul><li>Crawls, pulls up, cruises, early pincer, says &quot;mama&quot;, waves, wary of strangers</li></ul><p><strong>Diet</strong></p><ul><li>Breastfeeds 4-5x/day + 1x at night; solids 2x/day since 6 mo</li></ul><p><strong>Social</strong></p><ul><li>Lives with mother (29, receptionist, on leave) and father (32, line cook), 1-bedroom apartment, San Francisco</li><li>No family in the US; no smokers</li><li>TB: lived in the Philippines until 1 month ago, never tested</li></ul><p><strong>FH</strong></p><ul><li>Mother type 1 diabetes; father hypertension; maternal grandfather late-onset diabetes; maternal great-grandmother breast cancer</li></ul><p><strong>Exam</strong></p><ul><li>Wt 9.0 kg. T 39.4, HR 140, RR 28, BP 95/62, SpO2 97% RA</li><li>Sleepy, consolable in mom&#x27;s arms, wary of examiner</li><li>Eyes: mild bilateral conjunctival injection, no exudate</li><li>Clear rhinorrhea; moist mucous membranes; no oral lesions, no Koplik spots; lips and tongue normal</li><li>Anterior fontanelle soft and flat; TMs normal</li><li>Mild bilateral posterior cervical and postauricular nodes, nontender, 1 cm or less</li><li>Heart: regular rhythm, no murmur, cap refill &lt; 2 sec</li><li>Lungs clear; no retractions, flaring or grunting</li><li>Abdomen soft, no hepatosplenomegaly</li><li>Skin: blanching erythematous maculopapular rash on face, neck, upper chest, upper abdomen, both arms; confluent on cheeks; no vesicles, bullae, desquamation or petechiae; palms and soles spared; no hand or foot swelling; no periungual peeling</li><li>No joint swelling or warmth, no wrist tenderness, moves all limbs</li><li>Alert to mom, tracks, normal tone, no neck stiffness</li></ul><p><strong>Data</strong></p><ul><li>None today</li></ul>
+          </div>
+        </details>
+        <ol class="steps">
+          <li><span class="n">1</span><div><button type="button" class="talk" data-agent="agent_3001macjnjdqefst4dcz7cr6c36f" data-label="Present to Dr. Alvarez (preceptor)">Present to Dr. Alvarez (preceptor)</button><p class="hint">Keep the notes open while you present. Say when you are done.</p></div></li>
+        </ol>
+      </article>
+      <article class="case">
+        <h4>Leona Thompson</h4>
+        <p class="setting">Obstetrics and gynecology</p>
+        <details class="datanote">
+          <summary>Your notes on the patient (read these first)</summary>
+          <div class="notebody">
+<p>Triage notes. History from patient and prenatal record.</p><p>36 F, G4P1021 at 37w3d (LMP, consistent with 14-week ultrasound).</p><p><strong>HPI</strong></p><ul><li>Headache since about 7-8 last night; mild at first, worse over a few hours, constant since</li><li>Whole head, throbbing, 6/10; worst she has had</li><li>Rarely gets headaches; no migraines</li><li>2 extra-strength acetaminophen at about 9 last night, no help; slept 3-4 hr</li><li>Not sudden in onset</li><li>No visual changes, weakness, numbness, confusion, fever, stiff neck, nausea or vomiting</li><li>No RUQ or epigastric pain; no SOB or chest pain</li><li>Feet, hands and face more swollen over 3 weeks</li><li>Asks: is the baby okay?</li></ul><p><strong>Blood pressure</strong></p><ul><li>First high at prenatal visit 2 weeks ago</li><li>Home readings since mostly 150s/90s; highest 158/98 two nights ago; 154/96 this morning</li><li>No BP medicine started</li><li>Before this pregnancy and with her son: about 110/70</li></ul><p><strong>This pregnancy, today</strong></p><ul><li>Weak, irregular tightening since this morning</li><li>No bleeding, no leaking fluid; baby moving as usual</li></ul><p><strong>OB history</strong></p><ul><li>Miscarriage at 5 wk, 6 years ago</li><li>Vaginal birth at 40 wk, 3 years ago, no complications</li><li>Ectopic last year, treated with methotrexate</li></ul><p><strong>PMH</strong></p><ul><li>Exercise-induced asthma since childhood; albuterol as needed, last used 2 months ago; never hospitalized</li><li>No surgeries</li></ul><p><strong>Meds</strong></p><ul><li>Prenatal vitamin; albuterol as needed</li></ul><p><strong>Allergies</strong></p><ul><li>None</li></ul><p><strong>Social</strong></p><ul><li>Lives with husband and 3-year-old son; office manager</li><li>No tobacco; no alcohol or drugs in pregnancy</li></ul><p><strong>FH</strong></p><ul><li>Father hypertension; no known preeclampsia in family</li></ul><p><strong>Exam</strong></p><ul><li>T 36.8, HR 88, RR 16, SpO2 98% RA</li><li>BP 154/96 on arrival; 152/94 at 15 min; 156/96 at 1 hr</li><li>Uncomfortable</li><li>Neuro exam normal; neck supple</li><li>Lungs clear, no wheeze</li><li>No RUQ or epigastric tenderness</li><li>Fundal height 37 cm</li><li>Swelling of face and hands; pitting edema to mid-shin</li><li>Patellar reflexes 2+, no clonus</li><li>Cervix 1 cm / 50% / -3, membranes intact</li><li>Cephalic on bedside ultrasound</li></ul><p><strong>Fetal tracing</strong></p><ul><li>Baseline 140, moderate variability, accelerations present, no decelerations</li><li>Contractions irregular, every 15-20 min</li></ul><p><strong>Triage course</strong></p><ul><li>Acetaminophen 1,000 mg on arrival; headache unchanged 1 hr later</li></ul><p><strong>Data</strong></p><ul><li>CBC with differential (Triage, today):<ul><li>WBC 9.8 x10^3/µL</li><li>Neutrophils 72%</li><li>Lymphocytes 20%</li><li>Monocytes 6%</li><li>Eosinophils 1%</li><li>Basophils 1%</li><li>Hemoglobin 12.1 g/dL</li><li>Hematocrit 36%</li><li>MCV 88 fL</li><li>Platelets 198 x10^3/µL</li></ul></li><li>Comprehensive metabolic panel (Triage, today):<ul><li>Sodium 136 mmol/L</li><li>Potassium 4.0 mmol/L</li><li>Chloride 104 mmol/L</li><li>Bicarbonate 21 mmol/L</li><li>BUN 9 mg/dL</li><li>Creatinine 0.7 mg/dL</li><li>Glucose 86 mg/dL</li><li>Calcium 9.0 mg/dL</li><li>Total protein 6.4 g/dL</li><li>Albumin 3.4 g/dL</li><li>Total bilirubin 0.4 mg/dL</li><li>Alkaline phosphatase 140 U/L</li><li>AST 24 U/L</li><li>ALT 20 U/L</li></ul></li><li>Urine protein/creatinine ratio (Triage, today):<ul><li>0.5</li></ul></li><li>Prenatal labs (prenatal record):<ul><li>Blood type O positive</li><li>Antibody screen negative</li><li>Rubella immune</li><li>HIV negative</li><li>Syphilis negative</li><li>Hepatitis B surface antigen negative</li></ul></li><li>Group B strep (swab collected last week):<ul><li>Result not found</li></ul></li></ul>
+          </div>
+        </details>
+        <ol class="steps">
+          <li><span class="n">1</span><div><button type="button" class="talk" data-agent="agent_9201macjnk68fpnarde76kt1wvzy" data-label="Present to Dr. Lindgren (preceptor)">Present to Dr. Lindgren (preceptor)</button><p class="hint">Keep the notes open while you present. Say when you are done.</p></div></li>
+        </ol>
+      </article>
+    </div>
+    <p class="example-label"><strong>Example of the written feedback you would receive</strong> (written to show the format, not from these cases):</p>
+    <blockquote>
+      <p><strong>Opening statement.</strong> You gave the age, the key background and the reason for the visit in one sentence. That told the listener how to hear the rest of the story.</p>
+      <p><strong>Assessment.</strong> You named a leading diagnosis. Next time you could also give two findings from your presentation that support it, so the listener can follow your reasoning.</p>
+      <p><strong>Plan.</strong> You listed the tests you would order. Next time you could also say when the patient should be seen again and what would bring them back sooner.</p>
+    </blockquote>
+  </section>
+
+  <h2>Style 3</h2>
+  <section class="style" id="style-3">
+    <h3>Work through a case vignette with an attending</h3>
+    <p>There is no patient to interview. The attending holds the case, tells you where it starts, and gives you information as you ask for it. You reason through it together, step by step. About 5 to 10 minutes.</p>
+    <p><strong>What you practise:</strong> thinking aloud through a case, deciding what you need to know next, and committing at each step.</p>
+    <div class="cases">
+      <article class="case">
+        <h4>Hazel Delaney</h4>
+        <p class="setting">Pediatrics, a 7-month-old</p>
+        <ol class="steps">
+          <li><span class="n">1</span><div><button type="button" class="talk" data-agent="agent_0201maakxttjfk1tx95h8whz1md8" data-label="Work through it with Dr. Aldana">Work through it with Dr. Aldana</button></div></li>
+        </ol>
+      </article>
+      <article class="case">
+        <h4>Janet Caldwell</h4>
+        <p class="setting">Inpatient medicine</p>
+        <ol class="steps">
+          <li><span class="n">1</span><div><button type="button" class="talk" data-agent="agent_8201maaktgk0enxa69q37qnf2cen" data-label="Work through it with Dr. Whitlock">Work through it with Dr. Whitlock</button></div></li>
+        </ol>
+      </article>
+    </div>
+    <p class="example-label"><strong>What you would receive at the end:</strong> the attending closes with two or three take-home points you can use on any patient. Example (written to show the format, not from these cases):</p>
+    <blockquote>
+      <ul>
+        <li>When a patient with chest pain has a normal first troponin, repeat it before you rule out a heart attack, because it can take hours to rise.</li>
+        <li>When a child with a fever has a rash that does not fade under pressure, treat it as urgent until you have ruled out a serious infection.</li>
+      </ul>
+    </blockquote>
+  </section>
+
+  <h2>After you try them: the short form</h2>
+  <p>Five questions, about 3 minutes. <span class="placeholder">Form link to come.</span></p>
+  <ol class="form">
+    <li>Which styles did you try? (Style 1, Style 2, Style 3)</li>
+    <li>Which style helped your clinical reasoning most, and why? (choose one, then a sentence)</li>
+    <li>Which style would you use on your own during the clerkship, and when? (choose any, then a sentence)</li>
+    <li>Did anything feel unrealistic, confusing or clinically wrong? Name the case.</li>
+    <li>Looking at the example feedback, which kind would help you most after a case?</li>
+  </ol>
+
+  <div id="now" aria-live="polite"><strong>Ready:</strong> <span id="now-label"></span>. Press the call button at the bottom right to start.</div>
+  <div id="widget-slot"></div>
+
+  <footer>
+    Cases and teaching design by MacKenzi Preston. Voice conversations run on ElevenLabs.
+  </footer>
+</div>
+
+<script>
+  var scriptLoaded = false;
+  function loadWidgetScript() {
+    if (scriptLoaded) return;
+    var s = document.createElement("script");
+    s.src = "https://unpkg.com/@elevenlabs/convai-widget-embed";
+    s.async = true;
+    s.type = "text/javascript";
+    document.body.appendChild(s);
+    scriptLoaded = true;
+  }
+  document.querySelectorAll("button.talk").forEach(function (b) {
+    b.setAttribute("aria-pressed", "false");
+    b.addEventListener("click", function () {
+      document.querySelectorAll("button.talk").forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
+      b.setAttribute("aria-pressed", "true");
+      var slot = document.getElementById("widget-slot");
+      slot.innerHTML = "";
+      var w = document.createElement("elevenlabs-convai");
+      w.setAttribute("agent-id", b.getAttribute("data-agent"));
+      w.setAttribute("variant", "expanded");
+      slot.appendChild(w);
+      loadWidgetScript();
+      document.getElementById("now-label").textContent = b.getAttribute("data-label");
+      document.getElementById("now").style.display = "block";
+    });
+  });
+</script>
+</body>
+</html>
