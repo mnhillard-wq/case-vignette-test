@@ -28,6 +28,8 @@
   .cases { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; margin: 18px 0; }
   article.case { border: 1px solid var(--line); border-radius: 6px; padding: 16px 18px; background: #fff; }
   article.case h4 { margin: 0; font-weight: normal; font-size: 1.1rem; }
+  h5.spec { font: 600 0.75rem -apple-system, "Helvetica Neue", Arial, sans-serif; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); margin: 22px 0 -8px; }
+  .content-note { margin: -4px 0 10px; font-size: 0.85rem; color: var(--muted); font-style: italic; }
   .setting { margin: 2px 0 10px; color: var(--muted); font-size: 0.9rem; }
   ol.steps { list-style: none; margin: 0; padding: 0; }
   ol.steps li { display: flex; gap: 12px; align-items: flex-start; margin: 10px 0; }
@@ -68,7 +70,7 @@
 
   <div class="purpose">
     <h2>Purpose and how to use this page</h2>
-    <p>This page lets you try three ways of practising clinical reasoning with an AI clinician, and tell us which helps you most before the clerkships begin in January. Each style has two cases. Try at least one case of each style, then fill in the short form at the end.</p>
+    <p>This page lets you try three ways of practising clinical reasoning with an AI clinician, and tell us which helps you most before the clerkships begin in January. Each style has several cases, grouped by specialty. Try at least one case of each style, then fill in the short form at the end.</p>
     <ul>
       <li><strong>Talk out loud.</strong> Every case runs by voice. Use a quiet room and headphones, and allow the browser to use your microphone.</li>
       <li><strong>Treat it as practice.</strong> Nothing here is graded, and nothing you say is shared with your clerkship director.</li>
@@ -83,6 +85,7 @@
     <h3>See the patient, then talk it through with an attending</h3>
     <p>You take a history from an AI patient, then present to an AI attending, who asks how you are thinking about the patient and what you would do next. About 25 to 35 minutes.</p>
     <p><strong>What you practise:</strong> gathering the history yourself, then committing to an assessment and plan and explaining why.</p>
+    <h5 class="spec">Medicine</h5>
     <div class="cases">
       <article class="case">
         <h4>Carol Nguyen</h4>
@@ -92,12 +95,46 @@
           <li><span class="n">2</span><div><button type="button" class="talk" data-agent="agent_8101macjnfh8evjvsfhtxkzeg5t8" data-label="Present to Dr. Samuel (attending)">Present to Dr. Samuel (attending)</button><p class="hint">Present the patient and talk through your assessment and plan.</p></div></li>
         </ol>
       </article>
+    </div>
+    <h5 class="spec">Primary care</h5>
+    <div class="cases">
       <article class="case">
         <h4>Lorraine Hayes</h4>
         <p class="setting">Primary care, return visit with a home log</p>
         <ol class="steps">
           <li><span class="n">1</span><div><button type="button" class="talk" data-agent="agent_2801macjngc5eryak2stwqpw6t6w" data-label="Talk with Lorraine Hayes (patient)">Talk with Lorraine Hayes (patient)</button><p class="hint">Take the history. Finish this conversation before you go on.</p></div></li>
           <li><span class="n">2</span><div><button type="button" class="talk" data-agent="agent_8801macjnhfyeq7szt01zg84r691" data-label="Present to Dr. Nair (attending)">Present to Dr. Nair (attending)</button><p class="hint">Present the patient and talk through your assessment and plan.</p></div></li>
+        </ol>
+      </article>
+    </div>
+    <h5 class="spec">OB-GYN</h5>
+    <div class="cases">
+      <article class="case">
+        <h4>Mona Lee</h4>
+        <p class="setting">Emergency department, an adult</p>
+        <ol class="steps">
+          <li><span class="n">1</span><div><button type="button" class="talk" data-agent="agent_6801macnp09mf2nts8vckddwfh4h" data-label="Talk with Mona Lee (patient)">Talk with Mona Lee (patient)</button><p class="hint">Take the history. Finish this conversation before you go on.</p></div></li>
+          <li><span class="n">2</span><div><button type="button" class="talk" data-agent="agent_4001macnp17re9ss2301bz13stsj" data-label="Present to Dr. Navarro (attending)">Present to Dr. Navarro (attending)</button><p class="hint">Present the patient and talk through your assessment and plan.</p></div></li>
+        </ol>
+      </article>
+    </div>
+    <h5 class="spec">Psychiatry</h5>
+    <div class="cases">
+      <article class="case">
+        <h4>Marcus Greene</h4>
+        <p class="setting">Urgent psychiatry clinic, an adult</p>
+        <ol class="steps">
+          <li><span class="n">1</span><div><button type="button" class="talk" data-agent="agent_7701macnp22tf8zb4k01bmw5pejw" data-label="Talk with Marcus Greene (patient)">Talk with Marcus Greene (patient)</button><p class="hint">Take the history. Finish this conversation before you go on.</p></div></li>
+          <li><span class="n">2</span><div><button type="button" class="talk" data-agent="agent_2401macnp2wwfv0ar5wdj50c66tc" data-label="Present to Dr. Reyes (attending)">Present to Dr. Reyes (attending)</button><p class="hint">Present the patient and talk through your assessment and plan.</p></div></li>
+        </ol>
+      </article>
+      <article class="case">
+        <h4>Natalie Carson</h4>
+        <p class="setting">Student health clinic, an adult</p>
+        <p class="content-note">Content note: this practice case includes thoughts of suicide.</p>
+        <ol class="steps">
+          <li><span class="n">1</span><div><button type="button" class="talk" data-agent="agent_0801macnp3jtfjkavv1w4v332k0k" data-label="Talk with Natalie Carson (patient)">Talk with Natalie Carson (patient)</button><p class="hint">Take the history. Finish this conversation before you go on.</p></div></li>
+          <li><span class="n">2</span><div><button type="button" class="talk" data-agent="agent_4901macnp4a4ecp847mj4vdrw2cp" data-label="Present to Dr. Marlowe (attending)">Present to Dr. Marlowe (attending)</button><p class="hint">Present the patient and talk through your assessment and plan.</p></div></li>
         </ol>
       </article>
     </div>
@@ -112,6 +149,7 @@
     <h3>Specialty-specific oral presentation</h3>
     <p>You read a short note about a patient you did not interview, then present the patient aloud. The preceptor listens, then asks about what was missing or unclear, the way an attending would on rounds or in clinic. About 10 to 15 minutes.</p>
     <p><strong>What you practise:</strong> organising and delivering an oral presentation, and committing to an assessment and plan.</p>
+    <h5 class="spec">Pediatrics</h5>
     <div class="cases">
       <article class="case">
         <h4>Tala Reyes</h4>
@@ -126,6 +164,9 @@
           <li><span class="n">1</span><div><button type="button" class="talk" data-agent="agent_3001macjnjdqefst4dcz7cr6c36f" data-label="Present to Dr. Alvarez (preceptor)">Present to Dr. Alvarez (preceptor)</button><p class="hint">Keep the notes open while you present. Say when you are done.</p></div></li>
         </ol>
       </article>
+    </div>
+    <h5 class="spec">OB-GYN</h5>
+    <div class="cases">
       <article class="case">
         <h4>Leona Thompson</h4>
         <p class="setting">Obstetrics and gynecology</p>
@@ -137,6 +178,22 @@
         </details>
         <ol class="steps">
           <li><span class="n">1</span><div><button type="button" class="talk" data-agent="agent_9201macjnk68fpnarde76kt1wvzy" data-label="Present to Dr. Lindgren (preceptor)">Present to Dr. Lindgren (preceptor)</button><p class="hint">Keep the notes open while you present. Say when you are done.</p></div></li>
+        </ol>
+      </article>
+    </div>
+    <h5 class="spec">Psychiatry</h5>
+    <div class="cases">
+      <article class="case">
+        <h4>Tobias Renwick</h4>
+        <p class="setting">Psychiatric emergency evaluation, an adult</p>
+        <details class="datanote">
+          <summary>Your notes on the patient (read these first)</summary>
+          <div class="notebody">
+<p>ED evaluation notes. Came in voluntarily with roommate. History from patient and roommate (by phone).</p><p>22 M, college student.</p><p><strong>HPI</strong></p><ul><li>Roommate called because last night Tobias was shouting at the wall of their apartment</li><li>Over about 6 weeks: stopped going to class, stayed up most nights, taped over laptop camera</li><li>About 1 month: hears two men&#x27;s voices that comment on what he is doing and call him a failure</li><li>Believes classmates are monitoring him through his laptop and sending him messages in group chats</li><li>Engineering junior, previously B student; grades dropped this semester, withdrew from 2 classes</li><li>Sleeping 3-4 hr/night x 2 weeks; feels tired, not energized</li><li>Denies racing thoughts, spending sprees, feeling unusually confident; says mood is &quot;stressed&quot;</li><li>Denies thoughts of suicide or of hurting anyone</li><li>Voices have never told him to hurt himself or anyone else</li><li>No weapons</li></ul><p><strong>Past psychiatric</strong></p><ul><li>No prior diagnoses, treatment or hospitalizations</li><li>No past suicide attempts or self-harm; no history of violence</li></ul><p><strong>Substances</strong></p><ul><li>Vapes cannabis daily since freshman year, more over past 3 months; last use yesterday</li><li>2-3 beers on weekend nights; last drink 4 days ago; no withdrawal or blackouts</li><li>No other drugs</li></ul><p><strong>Medical</strong></p><ul><li>No medical problems, no meds, no known drug allergies</li></ul><p><strong>Social</strong></p><ul><li>Campus apartment with one roommate</li><li>Parents in Ohio; close to older sister</li><li>No legal history</li></ul><p><strong>FH</strong></p><ul><li>Maternal uncle with schizophrenia</li><li>No suicide, no alcohol or drug problems in family that he knows of</li></ul><p><strong>Mental status</strong></p><ul><li>Thin, disheveled, hoodie, poor hygiene</li><li>Sits still, glances at the corner of the room; eye contact on and off</li><li>Speech soft, long pauses before answering</li><li>Mood &quot;stressed&quot;; affect blunted</li><li>Thought process mostly linear, occasional tangents</li><li>Thought content: believes classmates are watching him; no suicidal or homicidal ideation</li><li>Appears to be responding to internal stimuli</li><li>Oriented; months backward correct; recalls 3/3 words</li><li>Insight: says he is not sick, just needs them to stop</li><li>Judgment: taped camera and left school rather than seek help; agreed to come in</li></ul><p><strong>Data</strong></p><ul><li>CBC with differential (Today):<ul><li>WBC 7.2 x10^3/µL</li><li>Neutrophils 60%</li><li>Lymphocytes 30%</li><li>Monocytes 7%</li><li>Eosinophils 2%</li><li>Basophils 1%</li><li>Hemoglobin 14.8 g/dL</li><li>Hematocrit 44%</li><li>MCV 89 fL</li><li>Platelets 245 x10^3/µL</li></ul></li><li>Basic metabolic panel (Today):<ul><li>Sodium 140 mmol/L</li><li>Potassium 4.1 mmol/L</li><li>Chloride 103 mmol/L</li><li>Bicarbonate 25 mmol/L</li><li>BUN 12 mg/dL</li><li>Creatinine 0.9 mg/dL</li><li>Glucose 92 mg/dL</li><li>Calcium 9.6 mg/dL</li></ul></li><li>TSH (Today):<ul><li>1.8 mIU/L</li></ul></li><li>Urine drug screen (Today):<ul><li>Amphetamines negative</li><li>Barbiturates negative</li><li>Benzodiazepines negative</li><li>Cannabinoids (THC) POSITIVE</li><li>Cocaine negative</li><li>Methadone negative</li><li>Opiates negative</li><li>Oxycodone negative</li><li>Phencyclidine negative</li></ul></li><li>Blood alcohol (Today):<ul><li>Undetectable (&lt; 10 mg/dL)</li></ul></li><li>HIV-1/2 antigen/antibody (Today):<ul><li>Pending</li></ul></li><li>Syphilis screen (Today):<ul><li>Pending</li></ul></li></ul>
+          </div>
+        </details>
+        <ol class="steps">
+          <li><span class="n">1</span><div><button type="button" class="talk" data-agent="agent_3001macnp518f8vsbnc19athrea9" data-label="Present to Dr. Ashby (preceptor)">Present to Dr. Ashby (preceptor)</button><p class="hint">Keep the notes open while you present. Say when you are done.</p></div></li>
         </ol>
       </article>
     </div>
@@ -153,6 +210,17 @@
     <p>There is no patient to interview. It is like talking through a case presentation in a small group with a faculty member: the attending holds the case, tells you where it starts, and gives you information as you ask for it, and you reason through it together, step by step. About 5 to 10 minutes.</p>
     <p>Each vignette follows the case the way it would unfold in real care, and its questions are written to match what the NBME clinical subject (shelf) exams and USMLE Step 2 CK ask: diagnosis, the most appropriate next step, management and the underlying science.</p>
     <p><strong>What you practise:</strong> thinking aloud through a case, deciding what you need to know next, and committing at each step.</p>
+    <h5 class="spec">Medicine</h5>
+    <div class="cases">
+      <article class="case">
+        <h4>Janet Caldwell</h4>
+        <p class="setting">Inpatient medicine</p>
+        <ol class="steps">
+          <li><span class="n">1</span><div><button type="button" class="talk" data-agent="agent_8201maaktgk0enxa69q37qnf2cen" data-label="Work through it with Dr. Whitlock">Work through it with Dr. Whitlock</button></div></li>
+        </ol>
+      </article>
+    </div>
+    <h5 class="spec">Pediatrics</h5>
     <div class="cases">
       <article class="case">
         <h4>Hazel Delaney</h4>
@@ -161,11 +229,34 @@
           <li><span class="n">1</span><div><button type="button" class="talk" data-agent="agent_0201maakxttjfk1tx95h8whz1md8" data-label="Work through it with Dr. Aldana">Work through it with Dr. Aldana</button></div></li>
         </ol>
       </article>
+    </div>
+    <h5 class="spec">OB-GYN</h5>
+    <div class="cases">
       <article class="case">
-        <h4>Janet Caldwell</h4>
-        <p class="setting">Inpatient medicine</p>
+        <h4>Mona Lee</h4>
+        <p class="setting">OB-GYN consult in the emergency department, an adult</p>
         <ol class="steps">
-          <li><span class="n">1</span><div><button type="button" class="talk" data-agent="agent_8201maaktgk0enxa69q37qnf2cen" data-label="Work through it with Dr. Whitlock">Work through it with Dr. Whitlock</button></div></li>
+          <li><span class="n">1</span><div><button type="button" class="talk" data-agent="agent_0701maakxrq6ejrtaq7nqgh24dxj" data-label="Work through it with Dr. Navarro">Work through it with Dr. Navarro</button></div></li>
+        </ol>
+      </article>
+    </div>
+    <h5 class="spec">Psychiatry</h5>
+    <div class="cases">
+      <article class="case">
+        <h4>Marcus Greene</h4>
+        <p class="setting">Emergency psychiatry, an adult</p>
+        <ol class="steps">
+          <li><span class="n">1</span><div><button type="button" class="talk" data-agent="agent_9501maaky177e2zv10n1hxs7th4c" data-label="Work through it with Dr. Reyes">Work through it with Dr. Reyes</button></div></li>
+        </ol>
+      </article>
+    </div>
+    <h5 class="spec">Neurology</h5>
+    <div class="cases">
+      <article class="case">
+        <h4>Alex Rivera</h4>
+        <p class="setting">Neurology consult, an adult</p>
+        <ol class="steps">
+          <li><span class="n">1</span><div><button type="button" class="talk" data-agent="agent_5201maakxqkjfr492ggm5a2r7qmb" data-label="Work through it with Dr. Okafor">Work through it with Dr. Okafor</button></div></li>
         </ol>
       </article>
     </div>
